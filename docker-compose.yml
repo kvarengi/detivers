@@ -8,3 +8,7 @@ services:
     build: .
     command: ["python", "apps/guardian/guardian.py", "--config", "configs/guardian_example.yaml"]
     restart: unless-stopped
+  plc:
+    build: .
+    command: ["python", "services/kristina-ai/plc_snowflake.py"]
+    restart: unless-stopped
