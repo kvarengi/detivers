@@ -1,0 +1,44 @@
+{
+  "current_profile": "family",
+  "profiles": {
+    "preschool": {
+      "name": "Дошкольники (3-6 лет)",
+      "daily_minutes": 30,
+      "session_minutes": 15,
+      "blocked_sites": [
+        "youtube.com",
+        "tiktok.com",
+        "instagram.com"
+      ],
+      "allowed_hours": {
+        "start": "09:00",
+        "end": "18:00"
+      }
+    },
+    "junior": {
+      "name": "Младшие школьники (7-12 лет)",
+      "daily_minutes": 90,
+      "session_minutes": 45,
+      "blocked_sites": [
+        "adult.example.com"
+      ],
+      "allowed_hours": {
+        "start": "07:00",
+        "end": "20:00"
+      }
+    },
+    "family": {
+      "name": "Семейный профиль",
+      "daily_minutes": 0,
+      "session_minutes": 0,
+      "blocked_sites": [
+        "malware.example.com",
+        "phishing.example.com"
+      ],
+      "allowed_hours": {
+        "start": "00:00",
+        "end": "23:59"
+      }
+    }
+  }
+}

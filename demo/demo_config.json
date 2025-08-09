@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0-demo",
+  "kristina": {
+    "endpoint": "https://api.kristina.detivers.org",
+    "edge_id": "demo-edge-001",
+    "api_key": "demo-key-12345",
+    "heartbeat_interval": 30
+  },
+  "dns": {
+    "enabled": true,
+    "demo_mode": true,
+    "blocked_domains": [
+      "malware.example.com",
+      "phishing.example.com",
+      "adult.example.com"
+    ]
+  },
+  "monitoring": {
+    "network_scan_interval": 10,
+    "log_connections": true
+  }
+}
