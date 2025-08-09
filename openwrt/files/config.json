@@ -1,0 +1,40 @@
+{
+  "version": "0.1.0",
+  "kristina": {
+    "endpoint": "https://api.kristina.detivers.org",
+    "edge_id": "",
+    "api_key": "",
+    "heartbeat_interval": 300,
+    "update_check_interval": 3600
+  },
+  "dns": {
+    "enabled": true,
+    "safe_servers": ["8.8.8.8", "8.8.4.4"],
+    "block_ads": true,
+    "block_malware": true,
+    "block_adult": true,
+    "custom_blocklist": "/etc/kristina/blocklist.txt"
+  },
+  "firewall": {
+    "enabled": true,
+    "default_policy": "allow",
+    "time_restrictions": true,
+    "app_filtering": true
+  },
+  "logging": {
+    "level": "info",
+    "file": "/var/log/kristina-edge.log",
+    "max_size": "10MB",
+    "rotate": true
+  },
+  "profiles": {
+    "default_profile": "family",
+    "auto_detect_devices": true,
+    "learn_from_usage": false
+  },
+  "security": {
+    "encrypt_logs": false,
+    "secure_updates": true,
+    "verify_signatures": true
+  }
+}

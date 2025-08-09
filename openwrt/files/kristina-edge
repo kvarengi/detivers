@@ -1,0 +1,153 @@
+#!/bin/bash
+#
+# Kristina Edge - Main router agent
+# Детоверс - защита детей на уровне роутера
+#
+
+set -euo pipefail
+
+KRISTINA_DIR="/usr/lib/kristina"
+CONFIG_FILE="/etc/kristina/config.json"
+PROFILES_FILE="/etc/kristina/profiles.json"
+PID_FILE="/var/run/kristina-edge.pid"
+LOG_FILE="/var/log/kristina-edge.log"
+
+# Check if running as daemon
+DAEMON_MODE=${1:-""}
+
+log() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') [kristina-edge] $*" | tee -a "$LOG_FILE"
+}
+
+check_dependencies() {
+    local missing=""
+    
+    command -v python3 >/dev/null || missing="$missing python3"
+    command -v iptables >/dev/null || missing="$missing iptables"
+    command -v dnsmasq >/dev/null || missing="$missing dnsmasq"
+    
+    if [ -n "$missing" ]; then
+        log "ERROR: Missing dependencies: $missing"
+        exit 1
+    fi
+}
+
+setup_dns_filtering() {
+    log "Setting up DNS filtering..."
+    
+    # Create custom dnsmasq config for Kristina
+    cat > /tmp/dnsmasq.d/kristina.conf <<EOF
+# Kristina Edge DNS filtering
+server=/safe.dns.com/8.8.8.8
+server=/family.dns.com/8.8.4.4
+
+# Block known malicious domains
+address=/malware.example.com/127.0.0.1
+address=/phishing.example.com/127.0.0.1
+address=/adult.example.com/127.0.0.1
+EOF
+
+    # Restart dnsmasq to apply changes
+    /etc/init.d/dnsmasq restart
+    log "DNS filtering configured"
+}
+
+setup_firewall() {
+    log "Setting up firewall rules..."
+    
+    # Create Kristina chain if it doesn't exist
+    iptables -t nat -N KRISTINA_FILTER 2>/dev/null || true
+    iptables -t filter -N KRISTINA_FORWARD 2>/dev/null || true
+    
+    # Insert our chains into main chains
+    iptables -t nat -C PREROUTING -j KRISTINA_FILTER 2>/dev/null || \
+        iptables -t nat -I PREROUTING -j KRISTINA_FILTER
+    
+    iptables -t filter -C FORWARD -j KRISTINA_FORWARD 2>/dev/null || \
+        iptables -t filter -I FORWARD -j KRISTINA_FORWARD
+    
+    log "Firewall rules configured"
+}
+
+start_monitoring() {
+    log "Starting Kristina Edge monitoring..."
+    
+    cd "$KRISTINA_DIR"
+    
+    if [ "$DAEMON_MODE" = "daemon" ]; then
+        # Run as daemon
+        nohup python3 -c "
+import sys
+sys.path.insert(0, '$KRISTINA_DIR')
+from kristina_edge_router import KristinaEdgeRouter
+agent = KristinaEdgeRouter('$CONFIG_FILE', '$PROFILES_FILE')
+agent.run()
+" > "$LOG_FILE" 2>&1 &
+        
+        echo $! > "$PID_FILE"
+        log "Kristina Edge started as daemon (PID: $(cat $PID_FILE))"
+    else
+        # Run in foreground
+        python3 -c "
+import sys
+sys.path.insert(0, '$KRISTINA_DIR')
+from kristina_edge_router import KristinaEdgeRouter
+agent = KristinaEdgeRouter('$CONFIG_FILE', '$PROFILES_FILE')
+agent.run()
+"
+    fi
+}
+
+stop_monitoring() {
+    if [ -f "$PID_FILE" ]; then
+        local pid=$(cat "$PID_FILE")
+        if kill -0 "$pid" 2>/dev/null; then
+            log "Stopping Kristina Edge (PID: $pid)..."
+            kill "$pid"
+            rm -f "$PID_FILE"
+        else
+            log "Process $pid not running, removing stale PID file"
+            rm -f "$PID_FILE"
+        fi
+    else
+        log "No PID file found"
+    fi
+}
+
+case "${1:-start}" in
+    start)
+        log "Starting Kristina Edge..."
+        check_dependencies
+        setup_dns_filtering
+        setup_firewall
+        start_monitoring daemon
+        ;;
+    stop)
+        log "Stopping Kristina Edge..."
+        stop_monitoring
+        ;;
+    restart)
+        $0 stop
+        sleep 2
+        $0 start
+        ;;
+    status)
+        if [ -f "$PID_FILE" ] && kill -0 "$(cat $PID_FILE)" 2>/dev/null; then
+            echo "Kristina Edge is running (PID: $(cat $PID_FILE))"
+        else
+            echo "Kristina Edge is not running"
+            exit 1
+        fi
+        ;;
+    foreground)
+        log "Starting Kristina Edge in foreground..."
+        check_dependencies
+        setup_dns_filtering
+        setup_firewall
+        start_monitoring
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart|status|foreground}"
+        exit 1
+        ;;
+esac

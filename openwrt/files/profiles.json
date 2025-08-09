@@ -1,0 +1,93 @@
+{
+  "profiles": {
+    "preschool": {
+      "name": "Дошкольники (3-6 лет)",
+      "age_group": "preschool",
+      "time_limits": {
+        "daily_minutes": 30,
+        "session_minutes": 15,
+        "allowed_hours": {"start": "09:00", "end": "18:00"},
+        "break_minutes": 60
+      },
+      "content_filter": {
+        "level": "strict",
+        "allow_educational": true,
+        "allow_games": false,
+        "allow_social": false,
+        "allow_ai_chat": false
+      },
+      "dns_overrides": {
+        "youtube.com": "127.0.0.1",
+        "tiktok.com": "127.0.0.1",
+        "instagram.com": "127.0.0.1"
+      }
+    },
+    "junior": {
+      "name": "Младшие школьники (7-12 лет)",
+      "age_group": "junior", 
+      "time_limits": {
+        "daily_minutes": 90,
+        "session_minutes": 45,
+        "allowed_hours": {"start": "07:00", "end": "20:00"},
+        "break_minutes": 45
+      },
+      "content_filter": {
+        "level": "moderate",
+        "allow_educational": true,
+        "allow_games": true,
+        "allow_social": false,
+        "allow_ai_chat": true
+      },
+      "dns_overrides": {
+        "adult.example.com": "127.0.0.1"
+      }
+    },
+    "teen": {
+      "name": "Подростки (13-16 лет)",
+      "age_group": "teen",
+      "time_limits": {
+        "daily_minutes": 180,
+        "session_minutes": 90,
+        "allowed_hours": {"start": "06:00", "end": "22:00"},
+        "break_minutes": 30
+      },
+      "content_filter": {
+        "level": "relaxed",
+        "allow_educational": true,
+        "allow_games": true,
+        "allow_social": true,
+        "allow_ai_chat": true
+      },
+      "dns_overrides": {}
+    },
+    "family": {
+      "name": "Семейный профиль",
+      "age_group": "family",
+      "time_limits": {
+        "daily_minutes": 0,
+        "session_minutes": 0,
+        "allowed_hours": {"start": "00:00", "end": "23:59"},
+        "break_minutes": 0
+      },
+      "content_filter": {
+        "level": "basic",
+        "allow_educational": true,
+        "allow_games": true,
+        "allow_social": true,
+        "allow_ai_chat": true
+      },
+      "dns_overrides": {
+        "malware.example.com": "127.0.0.1",
+        "phishing.example.com": "127.0.0.1"
+      }
+    }
+  },
+  "devices": {
+    "auto_assign": true,
+    "detection_rules": [
+      {"pattern": "iPad|iPhone", "profile": "junior"},
+      {"pattern": "Android.*SM-", "profile": "teen"},
+      {"pattern": "Nintendo|PlayStation|Xbox", "profile": "junior"}
+    ]
+  }
+}
