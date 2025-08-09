@@ -1,0 +1,33 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.so
+
+# Virtual environments
+venv/
+.env/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Logs and debugging
+*.log
+
+# macOS files
+.DS_Store
+
+# IDE configs
+.vscode/
+.idea/
+
+# Docker artifacts
+*.tar
+
+# Secrets
+*.env
+secrets.*

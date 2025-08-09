@@ -1,0 +1,10 @@
+version: "3.9"
+services:
+  kristina:
+    build: .
+    command: ["python", "services/kristina-ai/kristina_core.py"]
+    restart: unless-stopped
+  guardian:
+    build: .
+    command: ["python", "apps/guardian/guardian.py", "--config", "configs/guardian_example.yaml"]
+    restart: unless-stopped
