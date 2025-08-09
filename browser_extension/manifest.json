@@ -1,0 +1,56 @@
+{
+  "manifest_version": 2,
+  "name": "Kristina Safe - Защита детей",
+  "version": "1.0.0",
+  "description": "Умная защита детей в интернете с ИИ-консультантом Кристиной",
+  "author": "Detivers Team",
+  "homepage_url": "https://detivers.org",
+  
+  "icons": {
+    "16": "icons/kristina-16.png",
+    "32": "icons/kristina-32.png", 
+    "48": "icons/kristina-48.png",
+    "128": "icons/kristina-128.png"
+  },
+  
+  "permissions": [
+    "activeTab",
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "<all_urls>",
+    "tabs"
+  ],
+  
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["kristina.css"],
+      "run_at": "document_start"
+    }
+  ],
+  
+  "browser_action": {
+    "default_title": "Kristina Safe",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/kristina-16.png",
+      "32": "icons/kristina-32.png"
+    }
+  },
+  
+  "options_page": "options.html",
+  
+  "web_accessible_resources": [
+    "icons/*",
+    "kristina-chat.html"
+  ],
+  
+  "content_security_policy": "script-src 'self'; object-src 'self'"
+}

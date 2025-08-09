@@ -1,0 +1,226 @@
+# Детоверс Guardian - Пример конфигурации v2.0
+# Уровневый родительский контроль с адаптацией к законодательству
+
+guardian:
+  # Основные настройки
+  heartbeat_interval_seconds: 60
+  telemetry_log: "/var/log/detivers/guardian.log"
+  
+  # Продвинутые функции
+  enable_advanced_monitoring: true
+  enable_traffic_analysis: true
+  enable_dns_filtering: true
+  enable_time_limits: true
+  enable_process_monitoring: true
+  
+  # Юрисдикция и локализация
+  jurisdiction: "RU"  # US, EU, RU, AU, CA, UK
+  locale: "ru_RU"
+  auto_update_legal_rules: true
+  
+  # Профили детей
+  children:
+    - name: "Алиса"
+      age: 8
+      age_group: "junior"  # preschool, junior, teen
+      jurisdiction: "RU"
+      locale: "ru_RU"
+      restrictions:
+        daily_limit_minutes: 90
+        session_limit_minutes: 45
+        allowed_hours: "07:00-20:00"
+        break_interval_minutes: 45
+      
+    - name: "Максим"
+      age: 14
+      age_group: "teen"
+      jurisdiction: "RU" 
+      locale: "ru_RU"
+      restrictions:
+        daily_limit_minutes: 180
+        session_limit_minutes: 90
+        allowed_hours: "06:00-22:00"
+        break_interval_minutes: 30
+  
+  # Мониторинг приложений
+  monitored_applications:
+    - name: "chrome.exe"
+      time_limit_minutes: 60
+      category: "browser"
+      risk_level: "medium"
+      
+    - name: "firefox.exe"
+      time_limit_minutes: 60
+      category: "browser"
+      risk_level: "medium"
+      
+    - name: "steam.exe"
+      time_limit_minutes: 120
+      category: "gaming"
+      risk_level: "high"
+      
+    - name: "roblox.exe"
+      time_limit_minutes: 90
+      category: "gaming_social"
+      risk_level: "high"
+      
+    - name: "discord.exe"
+      time_limit_minutes: 30
+      category: "social"
+      risk_level: "high"
+      block_for_preschool: true
+      
+    - name: "python.exe"
+      category: "educational"
+      risk_level: "low"
+      # Без лимита времени для образовательных программ
+  
+  # Сетевые ограничения
+  blocked_domains:
+    - "example-blocked-site.com"
+    - "inappropriate-content.org"
+    - "adult-content.xxx"
+    - "gambling-site.net"
+    
+  allowed_domains:
+    # Образовательные сайты
+    - "scratch.mit.edu"
+    - "code.org"
+    - "khanacademy.org"
+    - "coursera.org"
+    - "edx.org"
+    
+    # Детские сайты
+    - "pbskids.org"
+    - "nationalgeographickids.com"
+    - "kidrex.org"
+    
+    # Российские образовательные ресурсы
+    - "uchi.ru"
+    - "foxford.ru"
+    - "interneturok.ru"
+    - "yaklass.ru"
+  
+  # Возрастные профили безопасности
+  age_profiles:
+    preschool:    # 3-6 лет
+      allowed_hours: "09:00-18:00"
+      max_session_minutes: 30
+      daily_limit_minutes: 60
+      content_filter_level: "strict"
+      ai_interaction_level: "guided"
+      social_features: false
+      external_links: false
+      parental_approval_required: true
+      break_interval_minutes: 60
+      
+    junior:       # 7-12 лет
+      allowed_hours: "07:00-20:00"
+      max_session_minutes: 60
+      daily_limit_minutes: 120
+      content_filter_level: "moderate"
+      ai_interaction_level: "assisted"
+      social_features: "friends_only"
+      external_links: "whitelist"
+      parental_approval_required: false
+      break_interval_minutes: 45
+      
+    teen:         # 13-16 лет
+      allowed_hours: "06:00-22:00"
+      max_session_minutes: 120
+      daily_limit_minutes: 240
+      content_filter_level: "standard"
+      ai_interaction_level: "supervised"
+      social_features: "monitored"
+      external_links: "filtered"
+      parental_approval_required: false
+      break_interval_minutes: 30
+  
+  # Настройки уведомлений
+  notifications:
+    telegram_bot_token: ""  # Оставить пустым для отключения
+    parent_chat_ids: []     # ID чатов родителей в Telegram
+    
+    email_notifications:
+      enabled: false
+      smtp_server: "smtp.gmail.com"
+      smtp_port: 587
+      username: ""
+      password: ""
+      recipients: []
+    
+    notification_levels:
+      critical: ["telegram", "email", "sms"]
+      high: ["telegram", "email"]
+      medium: ["telegram"]
+      low: ["log_only"]
+  
+  # Система отчетов
+  reporting:
+    daily_reports: true
+    weekly_summaries: true
+    monthly_analytics: true
+    
+    export_formats: ["json", "pdf"]
+    retention_days: 90
+    
+    include_metrics:
+      - "screen_time"
+      - "application_usage"
+      - "network_activity"
+      - "security_events"
+      - "compliance_status"
+  
+  # Продвинутые настройки безопасности
+  security:
+    # Эллиптическая модель риска
+    elliptic_risk_model:
+      enabled: true
+      cultural_adaptation: true
+      learning_mode: false  # Обучение на данных пользователя
+      
+    # Детекция аномалий
+    anomaly_detection:
+      enabled: true
+      sensitivity: "medium"  # low, medium, high
+      baseline_learning_days: 7
+      
+    # Проактивная блокировка
+    proactive_blocking:
+      enabled: true
+      confidence_threshold: 0.8
+      temporary_block_duration_minutes: 15
+  
+  # Интеграции
+  integrations:
+    # Родительские приложения
+    family_link: false
+    screen_time: false  # iOS Screen Time
+    digital_wellbeing: false  # Android
+    
+    # Образовательные платформы
+    google_classroom: false
+    microsoft_teams: false
+    zoom: false
+    
+    # Системы мониторинга
+    prometheus_metrics: false
+    grafana_dashboard: false
+    elasticsearch_logs: false
+
+# Системные настройки
+system:
+  # Производительность
+  max_cpu_usage_percent: 10
+  max_memory_usage_mb: 256
+  log_rotation_size_mb: 100
+  
+  # Безопасность системы
+  run_as_service: true
+  auto_start: true
+  privilege_escalation: false
+  
+  # Обновления
+  auto_update_enabled: true
+  update_channel: "stable"  # stable, beta, dev
+  check_updates_interval_hours: 24

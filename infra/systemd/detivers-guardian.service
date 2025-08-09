@@ -1,0 +1,26 @@
+[Unit]
+Description=Detivers Guardian (Parental Control & AI Traffic Supervisor)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=detivers
+Group=detivers
+ExecStart=/usr/bin/env python3 /opt/detivers/guardian.py --config /etc/detivers/config.yaml
+Restart=always
+RestartSec=3
+AmbientCapabilities=
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/log/detivers /etc/detivers
+StateDirectory=detivers
+WorkingDirectory=/opt/detivers
+
+[Install]
+WantedBy=multi-user.target
+
+
+
